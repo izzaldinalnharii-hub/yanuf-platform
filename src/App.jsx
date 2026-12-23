@@ -441,7 +441,10 @@ const NawafAssistant = ({ products, orders, currentUser, marketerBalance }) => {
     {
       id: 1,
       sender: 'nawaf',
-      text: `أهلاً بك ${currentUser ? currentUser.name : 'يا بطل'} في منصة **ينوف | YANUF**! أنا **نَوَاف**، مساعدك الذكي للتجارة الإلكترونية. كيف أقدر أساعدك اليوم في زيادة مبيعاتك وأرباحك؟`
+      text:
+        'أهلاً بك ' +
+        (currentUser ? currentUser.name : 'يا بطل') +
+        ' في منصة **ينوف | YANUF**! أنا **نَوَاف**، مساعدك الذكي للتجارة الإلكترونية. كيف أقدر أساعدك اليوم في زيادة مبيعاتك وأرباحك؟'
     }
   ]);
   const endRef = useRef(null);
@@ -1232,5 +1235,4 @@ export default function App() {
     const selectedOrderProd = products.find(p => p.id === orderForm.productId);
     const selectedGov = GOVERNORATES.find(g => g.name === orderForm.governorate) || { delivery: 1500 };
     const calcProfit = selectedOrderProd
-      ? (Number(orderForm.customSalePrice || selectedOrderProd.suggestedPrice) - selectedOrderProd.wholesalePrice) *
-        Math.max(1, Numb
+      ? (Number(orderForm.customSalePrice || selectedOrderProd.suggestedPrice) - selectedOrderProd.wholesalePr
